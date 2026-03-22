@@ -1,1 +1,33 @@
-{}
+{
+    "customnametags": {
+        "settings": {
+            "name": "Egna Namntag",
+            "enabled": {
+                "name": "Aktivera"
+            },
+            "openNameTags": {
+                "name": "Redigera egna namntag"
+            },
+            "checkForStringInTabList": {
+                "name": "Kontrollera namn i tabblistan",
+                "description": "Detta kan vara mycket resurskrävande när många anpassade namnetiketter är konfigurerade, men det säkerställer att CustomNameTags fungerar på alla servrar som avsett. Att inaktivera detta kan ge bättre prestanda, men CustomNameTags kommer då inte längre att fungera i tablistan på servrar som ändrar tablistan mycket (till exempel på Hypixel SkyBlock)."
+            },
+            "hideNameTagBackground": {
+                "name": "Dölj bakgrund för namnetikett"
+            },
+            "color": {
+                "name": "Bakgrundsfärg"
+            },
+            "header": {
+                "background": {
+                    "name": "Bakgrund"
+                }
+            }
+        },
+        "gui": {
+            "manage": {
+                "add": "Lägg till en ny anpassad namnetikett"
+            }
+        }
+    }
+}
