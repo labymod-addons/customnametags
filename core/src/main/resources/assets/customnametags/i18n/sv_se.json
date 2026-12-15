@@ -3,7 +3,7 @@
         "settings": {
             "name": "Egna Namntag",
             "enabled": {
-                "name": "Aktivera"
+                "name": "Aktiverad"
             },
             "openNameTags": {
                 "name": "Redigera egna namntag"
