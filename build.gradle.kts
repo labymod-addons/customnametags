@@ -41,4 +41,10 @@ subprojects {
 
     group = rootProject.group
     version = rootProject.version
+
+    // Minecraft 1.8.9 runs on Java 21; keep api/core compatible so the 1.8.9 game-runner can depend on them
+    extensions.findByType(JavaPluginExtension::class.java)?.apply {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
 }
