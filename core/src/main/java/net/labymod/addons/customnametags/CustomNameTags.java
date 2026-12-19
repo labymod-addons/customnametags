@@ -175,8 +175,19 @@ public class CustomNameTags extends LabyAddon<CustomNameTagsConfiguration> {
 
       if (text.indexOf('§') != -1) {
         Style style = component.style();
-        component = LegacyComponentSerializer.legacySection().deserialize(text);
-        component.style(component.style().merge(style, Strategy.IF_ABSENT_ON_TARGET));
+        Component deserialized = LegacyComponentSerializer.legacySection().deserialize(text);
+        deserialized.style(deserialized.style().merge(style, Strategy.IF_ABSENT_ON_TARGET));
+
+        // Keep the already processed children after the deserialized legacy text. Servers like
+        // Hypixel send a legacy formatted prefix ("§b[MVP§c+§b] Name§f: ") with the actual
+        // message in the children, which would otherwise be dropped.
+        if (!children.isEmpty()) {
+          List<Component> mergedChildren = new ArrayList<>(deserialized.getChildren());
+          mergedChildren.addAll(children);
+          deserialized.setChildren(mergedChildren);
+        }
+
+        component = deserialized;
       }
     }
 
